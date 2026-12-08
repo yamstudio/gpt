@@ -7,3 +7,6 @@ __pycache__/
 .claude/settings.local.json
 .ipynb_checkpoints/
 .pytest_cache/
+.ruff_cache/
+# Rendered graphs
+graph.svg
