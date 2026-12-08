@@ -1,0 +1,8 @@
+CLAUDE.local.md
+.venv/
+.pdm-python
+__pycache__/
+.env
+.env.*
+.claude/settings.local.json
+.ipynb_checkpoints/
