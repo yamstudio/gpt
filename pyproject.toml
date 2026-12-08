@@ -1,0 +1,26 @@
+[project]
+name = "gpt"
+version = "0.1.0"
+description = "Relearning transformers from scratch"
+requires-python = "==3.14.*"
+license = "MIT"
+dependencies = ["numpy>=2.5.5", "matplotlib>=3.11.2", "graphviz>=0.21", "torch>=2.15.0"]
+
+[tool.pdm]
+distribution = false
+
+# CPU-only PyTorch wheels
+[[tool.pdm.source]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+include_packages = ["torch"]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
