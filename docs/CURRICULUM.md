@@ -117,6 +117,10 @@ most of the boilerplate and needs no C++, while the kernel concepts carry over t
 Agents and tool use, multimodal, diffusion, interpretability, compilers (`torch.compile`, Triton).
 Check what is current when you get here.
 
+- Optional: complex-valued gradients (Wirtinger calculus). Learn a complex frequency-domain
+  filter with `torch.fft`; read the complex numbers section of the PyTorch autograd notes.
+  Best tried any time after phase 2.
+
 ## Core links
 - Zero to Hero: https://karpathy.ai/zero-to-hero.html
 - micrograd, minbpe, nanochat: https://github.com/karpathy
