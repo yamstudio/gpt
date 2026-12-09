@@ -2,9 +2,46 @@ from __future__ import annotations
 
 import dataclasses as dcs
 import math
+from collections import defaultdict
+from collections.abc import Mapping
 from typing import Literal
 
 _Op = Literal["+", "*", "tanh", ""]
+
+
+def backprop(root: Value) -> Mapping[Value, float]:
+  grads: defaultdict[Value, float] = defaultdict(float)
+  grads[root] = 1.0
+  visited: set[Value] = set()
+  topo: list[Value] = []
+  stack: list[tuple[Value, bool]] = [(root, False)]
+  while stack:
+    node, expanded = stack.pop()
+    if not expanded:
+      if node in visited:
+        continue
+      visited.add(node)
+      stack.append((node, True))
+      for child in node.children:
+        stack.append((child, False))
+    else:
+      topo.append(node)
+  for node in reversed(topo):
+    grad = grads[node]
+    match node.op:
+      case "+":
+        grads[node.children[0]] = grads[node.children[0]] + grad
+        grads[node.children[1]] = grads[node.children[1]] + grad
+      case "*":
+        grads[node.children[0]] = grads[node.children[0]] + node.children[1].data * grad
+        grads[node.children[1]] = grads[node.children[1]] + node.children[0].data * grad
+      case "tanh":
+        grads[node.children[0]] = grads[node.children[0]] + (1 - node.data**2) * grad
+      case "":
+        pass
+      case _:
+        raise ValueError(f"Unknown op: {node.op}")
+  return {node: grad for node, grad in grads.items()}
 
 
 @dcs.dataclass(frozen=True, eq=False)
